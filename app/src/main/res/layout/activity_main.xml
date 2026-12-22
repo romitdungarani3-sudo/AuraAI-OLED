@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:orientation="vertical"
+    android:paddingHorizontal="18dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="16dp">
+
+    <!-- Dynamic Island Bar -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="34dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/oled_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+
+        <View
+            android:id="@+id/dotStatus"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="#FF453A" />
+
+        <TextView
+            android:id="@+id/tvIslandText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Aura Shield: Off  •  1d Streak"
+            android:textColor="#F5F5F7"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- iOS Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:letterSpacing="-0.02"
+            android:text="Aura AI"
+            android:textColor="#FFFFFF"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnCustomBlock"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/oled_pill"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="+ Block Word"
+            android:textColor="#30D158"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnApiKey"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/oled_pill"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:text="API Key"
+            android:textColor="#0A84FF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Pure OLED Bento Grid -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/oled_card"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CLEAN STREAK"
+                android:textColor="#8E8E93"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStreakCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="1 Days"
+                android:textColor="#30D158"
+                android:textSize="23sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBlockedCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="0 Threats Blocked"
+                android:textColor="#64D2FF"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1.15"
+            android:background="@drawable/oled_card"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <Button
+                android:id="@+id/btnToggleBlocker"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:background="@drawable/oled_blue_btn"
+                android:text="Turn On Shield"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="1x Tap: Speak • 2x: Home"
+                android:textColor="#8E8E93"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Dual-Ring Luminous Siri Orb -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="186dp"
+            android:layout_height="186dp"
+            android:gravity="center">
+
+            <View
+                android:id="@+id/viewOrbHalo"
+                android:layout_width="186dp"
+                android:layout_height="186dp"
+                android:background="@drawable/oled_orb_halo" />
+
+            <FrameLayout
+                android:id="@+id/btnVoiceOrb"
+                android:layout_width="152dp"
+                android:layout_height="152dp"
+                android:layout_gravity="center"
+                android:background="@drawable/oled_siri_orb"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:id="@+id/tvOrbLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:text="Tap to Speak"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <!-- Segmented Language Control -->
+        <RadioGroup
+            android:id="@+id/rgLanguage"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/oled_segmented"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <RadioButton
+                android:id="@+id/rbHindi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Hindi  "
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <RadioButton
+                android:id="@+id/rbGujarati"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gujarati  "
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <RadioButton
+                android:id="@+id/rbEnglish"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="English"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+        </RadioGroup>
+    </LinearLayout>
+
+    <!-- Quick Action Chips -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chipYoutube"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/oled_pill"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="YouTube"
+                android:textColor="#E5E5EA"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/chipWifi"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/oled_pill"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="Wi-Fi"
+                android:textColor="#E5E5EA"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/chipTermux"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/oled_pill"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="Termux"
+                android:textColor="#E5E5EA"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/chipSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/oled_pill"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="Settings"
+                android:textColor="#E5E5EA"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Reply Card -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="108dp"
+        android:background="@drawable/oled_card"
+        android:padding="14dp">
+
+        <TextView
+            android:id="@+id/tvMentorReply"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="3dp"
+            android:text="नमस्ते! मैं Aura AI हूँ — आपका 24x7 Life Mentor और Autonomous Voice Controller। बात करने के लिए Siri Orb पर टैप करें।"
+            android:textColor="#F5F5F7"
+            android:textSize="14sp" />
+    </ScrollView>
+
+    <!-- Emergency Motivation Button -->
+    <Button
+        android:id="@+id/btnPanicMotivation"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/oled_pill"
+        android:text="Need Instant Motivation"
+        android:textAllCaps="false"
+        android:textColor="#FF375F"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
