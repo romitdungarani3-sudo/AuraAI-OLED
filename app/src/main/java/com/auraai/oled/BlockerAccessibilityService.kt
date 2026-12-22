@@ -226,7 +226,7 @@ class BlockerAccessibilityService : AccessibilityService(), TextToSpeech.OnInitL
         scope.launch {
             val rawReply = withContext(Dispatchers.IO) {
                 try {
-                    val apiUrl = "https://googleapis.com"
+                    val apiUrl = "https://googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$key"
                     val conn = (URL(apiUrl).openConnection() as HttpURLConnection).apply {
                         requestMethod = "POST"
                         setRequestProperty("Content-Type", "application/json")
