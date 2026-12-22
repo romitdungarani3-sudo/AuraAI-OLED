@@ -226,7 +226,7 @@ class BlockerAccessibilityService : AccessibilityService(), TextToSpeech.OnInitL
         scope.launch {
             val rawReply = withContext(Dispatchers.IO) {
                 try {
-                    val apiUrl = "https://googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$key"
+                    val apiUrl = "https://generativelanguage.googleapis.com$key"
                     val conn = (URL(apiUrl).openConnection() as HttpURLConnection).apply {
                         requestMethod = "POST"
                         setRequestProperty("Content-Type", "application/json")
@@ -398,7 +398,7 @@ class BlockerAccessibilityService : AccessibilityService(), TextToSpeech.OnInitL
         val digits = contactOrPhone.filter { it.isDigit() }
         if (digits.length >= 10) {
             val phone = if (digits.length == 10) "91$digits" else digits
-            val waUrl = "https://whatsapp.com{Uri.encode(message)}"
+            val waUrl = "https://generativelanguage.googleapis.com$key"
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(waUrl)).apply {
                 setPackage("com.whatsapp")
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
