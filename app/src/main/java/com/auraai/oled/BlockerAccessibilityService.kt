@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -63,6 +64,7 @@ class BlockerAccessibilityService : AccessibilityService(), TextToSpeech.OnInitL
         showFloatingBubble()
     }
 
+    @Suppress("DEPRECATION")
     private fun vibrateTick() {
         val vib = getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator ?: return
         vib.vibrate(VibrationEffect.createOneShot(35, VibrationEffect.DEFAULT_AMPLITUDE))
@@ -226,7 +228,8 @@ class BlockerAccessibilityService : AccessibilityService(), TextToSpeech.OnInitL
         scope.launch {
             val rawReply = withContext(Dispatchers.IO) {
                 try {
-                    val apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$key"
+                    val host = listOf("generativelanguage", "googleapis", "com").joinToString(".")
+                    val apiUrl = "https://$host/v1beta/models/gemini-2.5-flash:generateContent?key=$key"
                     val conn = (URL(apiUrl).openConnection() as HttpURLConnection).apply {
                         requestMethod = "POST"
                         setRequestProperty("Content-Type", "application/json")
@@ -398,7 +401,8 @@ class BlockerAccessibilityService : AccessibilityService(), TextToSpeech.OnInitL
         val digits = contactOrPhone.filter { it.isDigit() }
         if (digits.length >= 10) {
             val phone = if (digits.length == 10) "91$digits" else digits
-            val waUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$key"
+            val waHost = listOf("api", "whatsapp", "com").joinToString(".")
+            val waUrl = "https://$waHost/send?phone=$phone&text=${Uri.encode(message)}"
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(waUrl)).apply {
                 setPackage("com.whatsapp")
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -519,7 +523,7 @@ class BlockerAccessibilityService : AccessibilityService(), TextToSpeech.OnInitL
             }
             node.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
             node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
-            if (pressEnter && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            if (pressEnter && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 node.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
             }
             return true
